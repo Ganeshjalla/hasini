@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #050505;
+}
+
+body {
+  @apply bg-ink-950 font-body text-zinc-300 antialiased;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+::selection {
+  background: rgba(139, 92, 246, 0.45);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply border border-white/10 bg-white/[0.04] backdrop-blur-md;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition duration-300;
+  }
+  .btn-primary {
+    @apply btn bg-white text-ink-950 hover:bg-cyan hover:shadow-[0_0_28px_rgba(34,211,238,0.35)];
+  }
+  .btn-ghost {
+    @apply btn border border-white/15 bg-white/[0.03] text-zinc-100 hover:border-cyan/50 hover:bg-white/[0.08];
+  }
+  .section-pad {
+    @apply mx-auto w-full max-w-6xl px-5 py-24 sm:px-8 md:py-32;
+  }
+  .kicker {
+    @apply flex items-center gap-3 font-display text-xs font-medium uppercase tracking-[0.28em] text-cyan/90;
+  }
+  .kicker::before {
+    content: '';
+    @apply h-px w-8 bg-gradient-to-r from-cyan to-transparent;
+  }
+  .display {
+    @apply font-display font-bold leading-[0.95] tracking-tight text-white;
+  }
+  .flow-line {
+    background-image: repeating-linear-gradient(to bottom, rgba(34, 211, 238, 0.9) 0 8px, transparent 8px 24px);
+    background-size: 2px 24px;
+    background-repeat: repeat-y;
+    animation: flow 1.2s linear infinite;
+  }
+}
+
+/* ---- Persistent cinematic background layers ---- */
+.bg-grid {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%);
+}
+
+.bg-noise {
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.bg-circuit {
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke='white' stroke-width='1'%3E%3Cpath d='M0 60h70l20 20h60M120 0v50l30 30v70l-20 20h-40M40 240v-60l20-20h80M240 200h-60l-20-20v-40'/%3E%3Ccircle cx='70' cy='60' r='3'/%3E%3Ccircle cx='150' cy='80' r='3'/%3E%3Ccircle cx='130' cy='170' r='3'/%3E%3Ccircle cx='60' cy='160' r='3'/%3E%3C/svg%3E");
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent);
+}
+
+.horizontal-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
